@@ -32,22 +32,28 @@ def _extension(filename):
 
 
 def _read_upload():
-    """Validate the upload and return (PIL image, filename).
+    
 
-    Raises ValueError when no file was sent, and ct_validator.NotCTScanError when the file
-    is not a lung CT scan image (wrong file type, PDF/video/audio, colour photo, ...).
-    """
+
     if "file" not in request.files:
         raise ValueError("No file uploaded. Send the image in a form field named 'file'.")
     file = request.files["file"]
+
+
     if not file.filename:
         raise ValueError("No file selected.")
     data = file.read()
+
+
     if not data:
         raise NotCTScanError("The uploaded file is empty.")
     kind = ct_validator.detect_non_image(data)
+
+
     if kind:
         raise NotCTScanError(f"You uploaded {kind}. Only JPG or PNG CT scan images are accepted.")
+
+    
     if _extension(file.filename) not in config.ALLOWED_EXTENSIONS:
         raise NotCTScanError(
             "Unsupported file type. Allowed: " + ", ".join(sorted(config.ALLOWED_EXTENSIONS))
@@ -114,7 +120,7 @@ def _save_and_respond(img, filename, mode, model_id, results):
     return jsonify({"success": True, "scan": scan})
 
 
-# ---------------------------------------------------------------- API routes
+
 @app.get("/api/health")
 def health():
     return jsonify(

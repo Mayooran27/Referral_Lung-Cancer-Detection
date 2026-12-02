@@ -1,12 +1,4 @@
-"""Central configuration for the Lung Cancer Detection backend.
 
-Preprocessing for each model was verified against the held-out test split:
-  * CNN         -> pixels / 255
-  * VGG16       -> keras.applications.vgg16.preprocess_input (caffe-style BGR mean subtraction)
-  * InceptionV3 -> pixels / 255
-Using the wrong preprocessing drops VGG16 from ~98% to ~33% accuracy, so do not change
-these without re-checking.
-"""
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -15,18 +7,18 @@ MODEL_DIR = os.path.join(BASE_DIR, "Models")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
 MAX_UPLOAD_MB = 10
 
-# ---- CT scan validation (services/ct_validator.py): reject anything that is not a CT scan.
-CT_MIN_SIZE = 64            # px, shortest side
-CT_MAX_ASPECT = 2.0         # longest side / shortest side
-# Greyscale check. Every dataset CT image scores 0.0; ordinary colour photos score 3.5-40.
+
+CT_MIN_SIZE = 64        
+CT_MAX_ASPECT = 2.0         
+
 CT_MAX_COLOUR = 2.0
-# Similarity to the CT training images (VGG16 features, mean of the 5 nearest).
+
 CT_FEATURE_LAYER = "global_average_pooling2d_1"
-CT_MIN_SIMILARITY = 0.70    # CT val/test scans score >= 0.79; grey photos <= 0.61, noise/blank <= 0.41
+CT_MIN_SIMILARITY = 0.70   
 CT_REFERENCE_DIR = os.path.join(BASE_DIR, "Split_data_VGG_16", "train")
 CT_REFERENCE_FILE = os.path.join(MODEL_DIR, "ct_reference.npz")
 
-# Order of the softmax outputs (from class_indices.json produced during training).
+
 CLASS_INDEX_FILE = "class_indices.json"
 CLASS_DISPLAY = {
     "Benign cases": "Benign",
@@ -82,13 +74,13 @@ MODELS = {
     },
 }
 
-# A model whose test accuracy is below this is flagged as unreliable in the UI.
+
 RELIABILITY_THRESHOLD = 0.60
 
 CORS_ORIGINS = os.environ.get(
     "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
 ).split(",")
 
-# Scan history (SQLite database + saved upload images)
+
 DATA_DIR = os.environ.get("LUNG_DATA_DIR", os.path.join(BASE_DIR, "data"))
 PRELOAD_MODELS = os.environ.get("PRELOAD_MODELS", "0") == "1"

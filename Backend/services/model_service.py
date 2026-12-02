@@ -58,12 +58,14 @@ def get_model(model_id):
     with _lock:
         if model_id not in _models:
             import keras  # imported here so the API starts quickly
-            
-              #
+
+              #Gets the saved model path    
             path = os.path.join(_model_dir(model_id), config.MODELS[model_id]["file"])
             t0 = time.time()
 
+            #loads the trained model:
             model = keras.models.load_model(path, compile=False)
+            
             print(f"[model] loaded {model_id} in {time.time() - t0:.1f}s")
             _models[model_id] = model
     return _models[model_id]
