@@ -200,7 +200,7 @@ def not_found(_):
     return _serve_frontend("index.html")
 
 
-# ------------------------------------------------- serve built React frontend
+# ----------------------- built React frontend
 @app.get("/")
 @app.get("/<path:path>")
 def _serve_frontend(path="index.html"):

@@ -1,18 +1,3 @@
-"""Checks that an upload really is a lung CT scan image before any model sees it.
-
-Three checks, cheapest first:
-
-1. File type: read from the file's own bytes, not its name. PDFs, videos, audio and
-   other non-image files are rejected even if they are renamed to .jpg.
-2. Greyscale: CT slices have no colour (every image in the dataset has exactly 0
-   colour difference between R, G and B), while ordinary photos score about 3-40.
-3. Similarity to the training CT scans: the image's VGG16 features (global average pooling
-   layer) are compared with features of the CT training images. A grey photo,
-   document or drawing is far from every CT scan and is rejected.
-
-The reference features are built once from Split_data_VGG_16/train and cached in
-Models/ct_reference.npz. Rebuild them with:  python -m services.ct_validator
-"""
 import glob
 import os
 import threading
@@ -80,9 +65,9 @@ def check_format(img):
         raise NotCTScanError("Image shape does not match a CT slice (it is far from square).")
 
 
-# --------------------------------------------------------------- 2. greyscale
+
 def colour_score(img):
-    """Mean absolute difference between each channel and the pixel's grey value (0 = greyscale)."""
+    
     a = np.asarray(img.convert("RGB").resize((128, 128)), dtype=np.float32)
     return float(np.abs(a - a.mean(axis=2, keepdims=True)).mean())
 
