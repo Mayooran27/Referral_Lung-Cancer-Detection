@@ -21,3 +21,6 @@ Dataset/
 # Temporary files
 *.log
 .DS_Store
+
+# Scan history (local database + uploaded images)
+Backend/data/
