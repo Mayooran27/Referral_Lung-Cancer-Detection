@@ -1,4 +1,3 @@
-"""Model loading, preprocessing and inference."""
 import csv
 import json
 import os
@@ -57,7 +56,7 @@ def get_model(model_id):
         return _models[model_id]
     with _lock:
         if model_id not in _models:
-            import keras  # imported here so the API starts quickly
+            import keras 
 
               #Gets the saved model path    
             path = os.path.join(_model_dir(model_id), config.MODELS[model_id]["file"])

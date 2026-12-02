@@ -1,4 +1,3 @@
-"""Persistent scan history stored in SQLite, with uploaded images saved to disk."""
 import json
 import os
 import sqlite3

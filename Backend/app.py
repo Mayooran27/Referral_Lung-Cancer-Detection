@@ -1,7 +1,3 @@
-"""Flask REST API for lung CT scan classification (Normal / Benign / Malignant).
-
-Run:  python app.py            (http://127.0.0.1:5000)
-"""
 import io
 import os
 

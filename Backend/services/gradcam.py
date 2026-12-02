@@ -1,4 +1,3 @@
-"""Grad-CAM visual explanations (Selvaraju et al., 2017)."""
 import base64
 import io
 
@@ -12,7 +11,7 @@ _grad_models = {}
 def _find_last_conv_layer(model):
     import keras
 
-    # Prefer a real conv layer: Dropout/Pooling outputs can be identities with no gradient path.
+    
     for layer in reversed(model.layers):
         if isinstance(layer, (keras.layers.Conv2D, keras.layers.SeparableConv2D)):
             return layer.name
@@ -51,8 +50,7 @@ def make_gradcam(model, batch, display_img, class_index, layer_name=None, alpha=
     layer_name = layer_name or _find_last_conv_layer(model)
     inputs = tf.convert_to_tensor(batch)
     if isinstance(model, keras.Sequential):
-        # A reloaded Sequential model's symbolic graph can be disconnected in Keras 3,
-        # so run its layers eagerly and capture the target activation directly.
+       
         with tf.GradientTape() as tape:
             h, conv_out = inputs, None
             for layer in model.layers:
