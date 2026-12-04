@@ -92,11 +92,7 @@ def preprocess(pil_image, model_id):
 
 
 def summarise(results):
-    """Combine per-model results into one verdict.
-
-    Averages the probabilities of the reliable models (falls back to all successful
-    models if none are flagged reliable). Returns None if every model failed.
-    """
+    
     ok = [r for r in results if "error" not in r]
     if not ok:
         return None

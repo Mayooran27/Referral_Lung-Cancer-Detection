@@ -9,7 +9,7 @@ import config
 
 REJECT_MESSAGE = "Please predict correct images. Only lung CT scan images are accepted."
 
-# Magic bytes of common non-image files, so we can tell the user what they uploaded.
+
 _SIGNATURES = [
     (b"%PDF", "a PDF document"),
     (b"ID3", "an audio file"),
